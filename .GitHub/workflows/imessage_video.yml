@@ -1,0 +1,30 @@
+name: Build iMessage Quran Video
+
+on:
+  schedule:
+    - cron: '0 12 * * *'  # Runs daily at 12:00 PM GMT
+  workflow_dispatch:       # Lets you run it manually anytime
+
+jobs:
+  build-video:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Build iMessage Video
+        run: python make_imessage_video.py
+
+      - name: Save finished MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: imessage-quran-video
+          path: imessage_short.mp4
